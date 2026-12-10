@@ -53,6 +53,7 @@ go test ./internal/application/readiness/ -run TestService -v
 2. `make test` passes, including the total-coverage gate.
 3. `go build ./...` compiles (CI's third job).
 4. `golangci-lint fmt --diff` is empty.
+5. Every substantive response names the agent that produced it.
 
 ## Do not break
 
@@ -113,6 +114,30 @@ go test ./internal/application/readiness/ -run TestService -v
 - Before changing layout, ports, or planned infrastructure adoption, read
   `README.md` (sections: Layout, Decisions) — it is authoritative for this
   scaffold.
+
+## Subagent delegation
+
+Delegation is not optional. Any request that reads, analyzes, reviews,
+evaluates, explains, debugs, plans, or modifies this repository is a task,
+and every task starts with a delegation. Working directly is allowed only
+to (a) gather exactly what is needed to write the delegation prompt, and
+(b) verify the delegate's result.
+
+Route by this table, first match wins:
+
+| Task shape | Delegate to |
+| --- | --- |
+| Any Go code: writing, refactoring, reviewing, architecture assessment, debugging | backend-go-developer |
+| Build/tooling, module layout, Makefile, CI, non-service Go | go-generalist-developer |
+| Multi-file discovery ("where does X live") feeding another task | explore, then route the real task per this table |
+| Anything else touching the repo | general |
+
+If no row matches, ask the user which agent to use — never silently
+self-assign. "Read-only", "small", "I want first-hand context", or
+"faster myself" are not exemptions; if the thought appears, delegate.
+
+Agent definitions live in `.opencode/agents/` (tracked);
+`explore` and `general` are opencode built-ins.
 
 ## Keeping this file accurate
 
