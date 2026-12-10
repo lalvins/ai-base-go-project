@@ -1,0 +1,23 @@
+# Binaries and air build output
+bin/
+tmp/
+
+# Test coverage
+coverage.out
+coverage.dir/
+
+# Go
+*.test
+*.out
+/vendor/
+
+# Environment
+.env
+
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
+
+# opencode local-only artifacts
+.opencode/
