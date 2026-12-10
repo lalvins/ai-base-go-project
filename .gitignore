@@ -19,5 +19,6 @@ coverage.dir/
 .vscode/
 .DS_Store
 
-# opencode local-only artifacts
-.opencode/
+# opencode local-only artifacts (agents/ is tracked)
+.opencode/*
+!.opencode/agents/

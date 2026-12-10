@@ -71,7 +71,9 @@ go test ./internal/application/readiness/ -run TestService -v
   viper `BindPFlag` precedence pitfalls). Every new config key needs a
   `SetDefault` call in `internal/infrastructure/config/config.go`, or
   `AutomaticEnv` cannot resolve it.
-- `.opencode/` is local-only (gitignored). Never commit it.
+- `.opencode/` is local-only (gitignored), except `.opencode/agents/`,
+  which is tracked (Go agents synced from spec-core). Never commit the rest
+  of `.opencode/` (node_modules, package files, scratch docs).
 
 ## Gotchas and tribal knowledge
 
